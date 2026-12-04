@@ -13,7 +13,7 @@ export default function HomePage() {
 
       <main>
         <section className="relative w-full max-w-none min-h-[calc(100dvh-100px)] px-[53px] pt-[98px] max-[1099px]:min-h-0 max-[1099px]:px-[48px] max-[1099px]:pt-[92px] max-md:px-[24px] max-md:pt-[47px]">
-          <div className="relative z-10 ml-[60px] max-w-[635px] max-[1099px]:max-w-none">
+          <div className="relative z-10 ml-[60px] max-w-[635px] max-[1099px]:max-w-none max-md:ml-0">
             <p className="font-manrope text-[14px] font-extrabold leading-[31px] tracking-[3.2px] text-[var(--label)] max-[1099px]:leading-[22px] max-md:leading-[22px]">
               CUSTOM MEMORIALS
             </p>
@@ -59,20 +59,19 @@ export default function HomePage() {
               className="h-full w-full object-contain"
             />
           </div>
-
-          <div className="relative left-[-63px] mt-[36px] hidden h-[584px] w-[878px] max-w-none max-[1099px]:block max-md:hidden">
+           <div className="relative left-1/2 -translate-x-1/2 mt-[36px] hidden h-auto w-screen max-w-none max-[1099px]:block max-md:hidden">
             <img
               src={heroImage}
               alt={heroImageAlt}
-              className="h-full w-full object-contain"
+              className="block h-auto w-full object-contain"
             />
           </div>
 
-          <div className="relative left-[-24px] mt-[79px] hidden h-[343px] w-[390px] max-w-none max-md:block">
+          <div className="relative left-1/2 -translate-x-1/2 mt-[40px] hidden h-auto w-screen max-w-none max-md:block">
             <img
               src={heroImage}
               alt={heroImageAlt}
-              className="h-full w-full object-contain"
+              className="block h-auto w-full object-contain"
             />
           </div>
         </section>
