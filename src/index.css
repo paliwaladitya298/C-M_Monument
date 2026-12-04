@@ -1,68 +1,96 @@
+@import "tailwindcss";
+
 :root {
-  color-scheme: dark;
-  --near-black: #090b08;
-  --dark-olive: #191c12;
-  --muted-khaki: #767257;
-  --olive-grey: #494f41;
-  --forest-charcoal: #232a22;
-  --dark-earth: #48341d;
-  --antique-gold: #a69746;
-  --warm-ivory: #e8e2ce;
-  --stone-grey: #bdb9a9;
-  --serif: "Cormorant Garamond", Georgia, serif;
-  --sans: "Manrope", Arial, sans-serif;
+  --surface-top: #fafbfc;
+  --surface-bottom: #eef2f3;
+  --ink: #15232b;
+  --navy: #26373d;
+  --slate-button: #34454b;
+  --body: #303c42;
+  --muted: #46545a;
+  --subtle: #66757b;
+  --line: #d5dee1;
+  --label: #26373e;
+  --nav-text: #18262e;
+  --field-border: #d8e0e2;
+  --field-text: #526067;
+  --field-hint: #76848a;
+  --light-button: #f8fafb;
+  --light-button-border: #87949a;
+  --quiet-note: #647279;
+  --image-backdrop: #d9e1e3;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  min-width: 280px;
-  min-height: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 78px;
-  background: var(--near-black);
-}
-
-body {
-  min-width: 280px;
-  min-height: 100vh;
-  margin: 0;
-  color: var(--warm-ivory);
-  background: var(--near-black);
-  font-family: var(--sans);
-}
-
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button {
-  font: inherit;
-}
-
-svg {
-  display: block;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
   }
 
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+  @layer components {
+    .gallery-image-frame {
+      height: 210px;
+    }
+
+    .gallery-image-frame-expanded {
+      height: 162px;
+    }
+
+    .monument-image {
+      transform-origin: center;
+      transition: transform 300ms ease;
+    }
+
+    .monument-image:hover {
+      position: relative;
+      z-index: 10;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 1099px) {
+      .gallery-image-frame {
+        height: 205px;
+      }
+
+      .gallery-image-frame-expanded {
+        height: 162px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .gallery-image-frame {
+        height: 116px;
+      }
+
+      .gallery-image-frame-expanded {
+        height: 116px;
+      }
+    }
+  }
+
+  body {
+    color: var(--ink);
+    font-family: "Manrope", sans-serif;
+  }
+
+  .font-manrope {
+    font-family: "Manrope", sans-serif;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--slate-button);
+    outline-offset: 3px;
   }
 }
