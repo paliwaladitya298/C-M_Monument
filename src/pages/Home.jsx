@@ -56,7 +56,7 @@ export default function HomePage() {
             <img
               src={heroImage}
               alt={heroImageAlt}
-              className="h-full w-full object-contain"
+               className="block h-auto w-full object-contain"
             />
           </div>
            <div className="relative left-1/2 -translate-x-1/2 mt-[36px] hidden h-auto w-screen max-w-none max-[1099px]:block max-md:hidden">
