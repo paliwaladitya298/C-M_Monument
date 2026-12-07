@@ -74,52 +74,94 @@ export default function SiteHeader({ active }) {
         <ArrowRight aria-hidden="true" className="h-[14px] w-[14px]" />
       </Link>
 
-      <button
-        type="button"
-        aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((open) => !open)}
-        className="ml-auto hidden h-[30px] w-[30px] items-center justify-center text-[var(--navy)] max-md:flex"
-      >
-        {menuOpen ? (
-          <X className="h-[22px] w-[22px]" />
-        ) : (
-          <span aria-hidden="true" className="flex w-[30px] flex-col gap-[5px]">
-            <span className="h-[2px] w-full rounded-full bg-current" />
-            <span className="h-[2px] w-full rounded-full bg-current" />
-            <span className="h-[2px] w-full rounded-full bg-current" />
-          </span>
-        )}
-      </button>
+     <button
+  type="button"
+  aria-controls="mobile-navigation"
+  aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+  aria-expanded={menuOpen}
+  onClick={() => setMenuOpen((open) => !open)}
+  className="ml-auto hidden h-[30px] w-[30px] items-center justify-center text-[var(--navy)] max-md:flex"
+>
+  {menuOpen ? (
+    <X className="h-[22px] w-[22px]" />
+  ) : (
+    <span aria-hidden="true" className="flex w-[30px] flex-col gap-[5px]">
+      <span className="h-[2px] w-full rounded-full bg-current" />
+      <span className="h-[2px] w-full rounded-full bg-current" />
+      <span className="h-[2px] w-full rounded-full bg-current" />
+    </span>
+  )}
+</button>
+{/* Mobile Sidebar Overlay */}
+<div
+  onClick={() => setMenuOpen(false)}
+  aria-hidden="true"
+  className={`fixed inset-x-0 top-[60px] bottom-0 z-40
+    bg-black/30 transition-opacity duration-300 md:hidden
+    ${
+      menuOpen
+        ? "opacity-100"
+        : "pointer-events-none opacity-0"
+    }`}
+/>
 
-      {menuOpen && (
-        <nav
-          aria-label="Mobile navigation"
-          className="absolute left-[12px] right-[12px] top-full flex flex-col gap-[4px] rounded-[10px] border border-[#E1E7E9] bg-white p-[12px] shadow-[0_12px_30px_rgba(21,35,43,0.12)] md:hidden"
-        >
-          {links.map(([label, href]) => (
-            <Link
-              key={href}
-              to={href}
-              onClick={() => setMenuOpen(false)}
-              aria-current={active === label ? "page" : undefined}
-              className={`rounded-[6px] px-[12px] py-[10px] font-manrope text-[14px] font-semibold ${
-                active === label ? "bg-[#F1F4F5] text-[var(--ink)]" : "text-[var(--body)]"
-              }`}
-            >
-              {label}
-            </Link>
-          ))}
-          <Link
-            to="/quote"
-            onClick={() => setMenuOpen(false)}
-            className="mt-[4px] inline-flex h-[44px] items-center justify-center gap-[8px] rounded-full bg-[var(--navy)] px-[14px] font-manrope text-[13px] font-bold text-white"
-          >
-            Request a Quote
-            <ArrowRight aria-hidden="true" className="h-[15px] w-[15px]" />
-          </Link>
-        </nav>
-      )}
+{/* Mobile Sidebar */}
+<nav
+  id="mobile-navigation"
+  aria-label="Mobile navigation"
+  inert={!menuOpen}
+  className={`fixed right-0 top-[60px] z-50
+    flex h-[calc(100dvh-60px)] w-[80%] max-w-[360px]
+    flex-col overflow-y-auto
+    bg-gradient-to-b
+    from-[var(--surface-top)]
+    to-[var(--surface-bottom)]
+    px-[24px] py-[30px]
+    shadow-[-10px_0_30px_rgba(21,35,43,0.12)]
+    transition-transform duration-300 ease-in-out
+    md:hidden
+    ${
+      menuOpen
+        ? "translate-x-0"
+        : "translate-x-full"
+    }`}
+>
+  <div className="flex flex-col gap-[12px]">
+    {links.map(([label, href]) => (
+      <Link
+        key={href}
+        to={href}
+        onClick={() => setMenuOpen(false)}
+        aria-current={active === label ? "page" : undefined}
+        className={`rounded-[8px] px-[16px] py-[14px]
+          font-manrope text-[16px] font-semibold
+          transition-colors duration-200
+          ${
+            active === label
+              ? "bg-[#DDE5E6] text-[var(--ink)]"
+              : "text-[var(--body)] hover:bg-[#E5EBED]"
+          }`}
+      >
+        {label}
+      </Link>
+    ))}
+  </div>
+
+  <Link
+    to="/quote"
+    onClick={() => setMenuOpen(false)}
+    className="mt-auto mb-[10px] inline-flex min-h-[48px]
+      shrink-0 items-center justify-center gap-[10px]
+      rounded-full bg-[var(--navy)] px-[16px]
+      font-manrope text-[14px] font-bold text-white"
+  >
+    Request a Quote
+    <ArrowRight
+      aria-hidden="true"
+      className="h-[16px] w-[16px]"
+    />
+  </Link>
+</nav>
     </header>
   );
 }
