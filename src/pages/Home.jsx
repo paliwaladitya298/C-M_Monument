@@ -12,7 +12,7 @@ export default function HomePage() {
       <SiteHeader active="Home" />
 
       <main>
-        <section className="relative w-full max-w-none min-h-[calc(100dvh-100px)] px-[53px] pt-[98px] max-[1099px]:min-h-0 max-[1099px]:px-[48px] max-[1099px]:pt-[92px] max-md:px-[24px] max-md:pt-[47px]">
+        <section className="relative w-full max-w-none min-h-[calc(100dvh-80px)] px-[53px] pt-[98px]  max-[1099px]:px-[48px] max-[1099px]:pt-[92px] max-md:px-[24px] max-md:pt-[47px] max-[1099px]:flex max-[1099px]:flex-col max-[1099px]:min-h-[calc(100dvh-72px)] max-md:min-h-[calc(100dvh-60px)]">
           <div className="relative z-10 ml-[60px] max-w-[635px] max-[1099px]:max-w-none max-md:ml-0">
             <p className="font-manrope text-[14px] font-extrabold leading-[31px] tracking-[3.2px] text-[var(--label)] max-[1099px]:leading-[22px] max-md:leading-[22px]">
               CUSTOM MEMORIALS
@@ -50,30 +50,26 @@ export default function HomePage() {
           </div>
 
           <div
-            className="absolute right-0 top-[39px] hidden h-[691px] w-[728px] min-[1100px]:block"
-            style={{ right: "min(0px, calc((1394px - 100vw) / 2))" }}
-          >
-            <img
-              src={heroImage}
-              alt={heroImageAlt}
-               className="block h-auto w-full object-contain"
-            />
-          </div>
-           <div className="relative left-1/2 -translate-x-1/2 mt-[36px] hidden h-auto w-screen max-w-none max-[1099px]:block max-md:hidden">
-            <img
-              src={heroImage}
-              alt={heroImageAlt}
-              className="block h-auto w-full object-contain"
-            />
-          </div>
-
-          <div className="relative left-1/2 -translate-x-1/2 mt-[40px] hidden h-auto w-screen max-w-none max-md:block">
-            <img
-              src={heroImage}
-              alt={heroImageAlt}
-              className="block h-auto w-full object-contain"
-            />
-          </div>
+         className="absolute right-0 bottom-0 hidden h-[691px] w-[728px] min-[1100px]:block"
+       >
+        <img
+       src={heroImage}
+       alt={heroImageAlt}
+        className="block h-full w-full object-contain object-bottom"
+        />
+        </div>
+          <div className="relative left-1/2 -translate-x-1/2 mt-[36px] hidden flex-1 w-screen max-w-none max-[1099px]:flex max-md:hidden">
+         <img
+        src={heroImage}
+        alt={heroImageAlt}
+        className="absolute inset-0 h-full w-full object-cover object-bottom"/>
+            </div>
+          <div className="relative left-1/2 -translate-x-1/2 mt-[40px] hidden flex-1 min-h-[280px] w-screen max-w-none max-md:flex">
+          <img
+        src={heroImage}
+        alt={heroImageAlt}
+        className="absolute inset-0 h-full w-full object-cover object-bottom"/>
+        </div>
         </section>
       </main>
     </PageSurface>
