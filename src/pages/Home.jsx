@@ -51,22 +51,36 @@ export default function HomePage() {
 
          <div className="absolute right-[-40px] bottom-[-55px] hidden h-[calc(100dvh-40px)] w-[57vw] min-[1100px]:block">
          <img
-         src={heroImage}
-        alt={heroImageAlt}
-         className="block h-full w-full object-cover object-right-bottom"
-        />
+  src={heroImage}
+  alt={heroImageAlt}
+  className="block h-full w-full object-cover object-right-bottom"
+  style={{
+    maskImage: "linear-gradient(to right, transparent 0%, black 20%)",
+    WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 20%)"
+  }}
+/>
         </div>
           <div className="relative left-1/2 -translate-x-1/2 mt-[36px] hidden flex-1 w-screen max-w-none max-[1099px]:flex max-md:hidden">
-         <img
-        src={heroImage}
-        alt={heroImageAlt}
-        className="absolute inset-0 h-full w-full object-cover object-bottom"/>
+        <img
+  src={heroImage}
+  alt={heroImageAlt}
+  className="absolute inset-0 h-full w-full object-cover object-bottom"
+  style={{
+    maskImage: "linear-gradient(to bottom, transparent 0%, black 20%)",
+    WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 20%)"
+  }}
+/>
             </div>
           <div className="relative left-1/2 -translate-x-1/2 mt-[40px] hidden flex-1 min-h-[280px] w-screen max-w-none max-md:flex">
-          <img
-        src={heroImage}
-        alt={heroImageAlt}
-        className="absolute inset-0 h-full w-full object-cover object-bottom"/>
+         <img
+  src={heroImage}
+  alt={heroImageAlt}
+  className="absolute inset-0 h-full w-full object-cover object-bottom"
+  style={{
+    maskImage: "linear-gradient(to bottom, transparent 0%, black 15%)",
+    WebkitMaskImage: "linear-gradient(to bottom, transparent 0%, black 15%)"
+  }}
+/>
         </div>
         </section>
       </main>
