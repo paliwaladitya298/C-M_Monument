@@ -49,13 +49,11 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div
-         className="absolute right-0 bottom-0 hidden h-[691px] w-[728px] min-[1100px]:block"
-       >
-        <img
-       src={heroImage}
-       alt={heroImageAlt}
-        className="block h-full w-full object-contain object-bottom mix-blend-multiply"
+         <div className="absolute right-[-40px] bottom-[-55px] hidden h-[calc(100dvh-40px)] w-[57vw] min-[1100px]:block">
+         <img
+         src={heroImage}
+        alt={heroImageAlt}
+         className="block h-full w-full object-cover object-right-bottom"
         />
         </div>
           <div className="relative left-1/2 -translate-x-1/2 mt-[36px] hidden flex-1 w-screen max-w-none max-[1099px]:flex max-md:hidden">
